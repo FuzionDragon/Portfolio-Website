@@ -33,7 +33,7 @@
     "Raspberry Pi",
     "Docker",
     "Kafka",
-    "Virsh",
+    "Libvirt / Virsh",
     "Spice",
     "Virtio"
   ]
