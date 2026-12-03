@@ -52,3 +52,19 @@ software.forEach(item => {
 container.appendChild(softDiv);
 
 document.getElementById('skills').appendChild(container);
+
+// Web technologies
+const networking = jsondata.networking;
+const netDiv = document.createElement("div");
+netDiv.className = "card";
+
+const netTitle = document.createElement("h3");
+netTitle.textContent = "Networking and Virtualization";
+netDiv.appendChild(netTitle);
+
+networking.forEach(item => {
+  const netItem = document.createElement("p");
+  netItem.textContent = item;
+  netDiv.appendChild(netItem);
+});
+container.appendChild(netDiv);

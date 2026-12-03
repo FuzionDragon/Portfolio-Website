@@ -3,21 +3,17 @@
     "Rust",
     "Lua",
     "Python",
-    "Bash",
+    "Bash / Shell",
     "SQLite / SQL",
     "JSON",
     "Java"
   ],
   "software": [
     "Arch Linux / Ubuntu LTS / WSL2",
-    "QEMU KVM",
-    "Raspberry Pi",
     "Neovim",
     "Zsh",
     "Git",
     "Libre Office",
-    "Docker",
-    "Kafka",
     "Google Workspace",
     "Microsoft Office"
   ],
@@ -30,5 +26,15 @@
     "Yarn",
     "Netlify",
     "Solidjs"
+  ],
+  "networking": [
+    "SSH",
+    "QEMU KVM",
+    "Raspberry Pi",
+    "Docker",
+    "Kafka",
+    "Virsh",
+    "Spice",
+    "Virtio"
   ]
 }

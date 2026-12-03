@@ -5,8 +5,8 @@
     "link": "projects/portfolio_website"
   },
   {
-    "name": "Blog Website",
-    "desc": "A simple blog website that makes use of Marked.js to deliver entries via markdown files ",
+    "name": "Blog Website (archived)",
+    "desc": "A simple blog website that makes use of Marked.js to deliver entries via markdown files (dedicated repository is archived and currently merged / integrated into this portfolio website)",
     "link": "projects/blog_website"
   },
   {
@@ -17,7 +17,7 @@
   {
     "name": "Arch Linux Install Script",
     "desc": "An opinionated Arch Linux installation script aimed at being efficient and minimal. Has option for automatic (mostly) and manual setup.",
-    "link": "projects/arch-install"
+    "link": "projects/arch_install"
   },
   {
     "name": "Headless Raspberry Pi Server",
