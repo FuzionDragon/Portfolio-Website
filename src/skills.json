@@ -10,6 +10,8 @@
   ],
   "software": [
     "Arch Linux / Ubuntu LTS / WSL2",
+    "QEMU KVM",
+    "Raspberry Pi",
     "Neovim",
     "Zsh",
     "Git",

@@ -15,6 +15,16 @@
     "link": "projects/page_writer"
   },
   {
+    "name": "Arch Linux Install Script",
+    "desc": "An opinionated Arch Linux installation script aimed at being efficient and minimal. Has option for automatic (mostly) and manual setup.",
+    "link": "projects/arch-install"
+  },
+  {
+    "name": "Headless Raspberry Pi Server",
+    "desc": "A headless Raspberry Pi Zero W that is accessible via SSH (with Yubikey 2FA). Setup as a Pi-Hole, VPN server with WireGuard, and also a firewall using UFW.",
+    "link": "projects/headless_pi"
+  },
+  {
     "name": "Dissertation Project",
     "desc": "A Linux Command Line Learning Tool for Beginners.",
     "link": "projects/dissertation_project"
