@@ -20,9 +20,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const linksContainer = document.getElementById('pagelist');
   const pageContainer = document.getElementById('page');
 
-  const DEFAULT_PAGE = '../entries/home.md';
+  const DEFAULT_PAGE = './pages/entries/home.md';
 
-  const markdownFiles = import.meta.glob('../entries/*.md', {
+  const markdownFiles = import.meta.glob('./pages/entries/*.md', {
     eager: true,
     query: '?raw',
     import: 'default'

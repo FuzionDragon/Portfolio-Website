@@ -1,0 +1,154 @@
+<style lang="scss" is:global>
+  $foreground-color: #C0C2C3;
+  $background-color: #293E40;
+  $highlight-color: #546A8D;
+  $mediaMaxWidth: 520px;
+
+  @mixin section {
+    padding-top: 6em;
+    padding-bottom: 6em;
+    padding-left: 2em;
+    padding-right: 2em;
+  }
+
+  @mixin border {
+    background-color: light-dark($foreground-color, $background-color);
+    border: 2px solid $highlight-color;
+    border-radius: 8px;
+  }
+
+  @mixin nav {
+    @include border;
+    margin: 1em;
+    padding: 0.5em;
+    text-align: left;
+    z-index: 9999;
+    flex-grow: 2;
+    position: fixed;
+    font-size: 16px;
+  }
+
+  :root {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    font-size: 18px;
+    color-scheme: light dark;
+    color: light-dark($background-color, $foreground-color);
+    background-color: light-dark($foreground-color, $background-color);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    padding-top: 4em;
+    text-align: left;
+    margin: auto;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 2.4em;
+    line-height: 1.1;
+  }
+
+  a {
+    font-weight: 500;
+    color: light-dark($background-color, $foreground-color);
+    text-decoration: inherit;
+
+    &:hover {
+      color: $highlight-color;
+    }
+  }
+
+  #home, #about, #page, #pagelist{
+    @include section;
+    max-width: 80%;
+    margin-inline: auto;
+  }
+
+  #projects, #skills{
+    @include section;
+    margin-inline: auto;
+  }
+
+  #contacts {
+    @include section;
+    max-width: 80%;
+    padding-bottom: 8em;
+    margin-inline: auto;
+  }
+
+  #leftnav {
+    @include nav;
+    top: 0;
+    bottom: auto;
+    left: 0;
+  }
+
+  #rightnav {
+    @include nav;
+    top: 0;
+    bottom: auto;
+    right: 0;
+  }
+
+  #leftnav > *,
+  #rightnav > * {
+    padding: 5px;
+  }
+
+  #projects > h2,
+  #skills > h2 {
+    margin-left: calc(10% - 0.5em);
+  }
+
+  @media (max-width: $mediaMaxWidth) {
+    body {
+      padding-top: 0;
+      padding-bottom: 4em;
+    }
+    //  #rightnav {
+      //    right: auto;
+      //    left: 47%;
+      //    transform: translateX(-50%);
+      //    top: auto;
+      //    bottom: 4em;
+      //  }
+  #leftnav {
+    bottom: 0;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+  }
+
+  .card {
+    @include border;
+    margin: 2em;
+    padding: 2em;
+    max-width: 20em;
+    min-width: 15%;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+  }
+</style>
