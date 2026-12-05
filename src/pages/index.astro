@@ -1,5 +1,14 @@
 ---
-import "../style.scss"
+import "../style.scss";
+import projects from "../projects.json";
+import skills from "../skills.json";
+
+const groups = [
+  ['Programming Languages', skills.languages],
+  ['Web Technologies', skills.web],
+  ['Software, Technologies, and Tools', skills.software],
+  ['Networking and Virtualization', skills.networking],
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -57,11 +66,29 @@ import "../style.scss"
   </div>
   <div id="projects">
     <h2>Projects</h2>
-    <script type="module" src="./src/projects.js"></script>
+    <div class="container">
+      {projects.map(({ name, desc, link }) => (
+      <div class="card">
+        <h3>{name}</h3>
+        <p>{desc}</p>
+        {link.startsWith('https') && <p style="font-weight: bold">Project page WIP or planned.</p>}
+        <a href={link} target={link.startsWith('https') ? '_blank' : undefined}>
+          {link.startsWith('https') ? 'Link to GitHub repo' : 'More Details...'}
+        </a>
+      </div>
+      ))}
+    </div>
   </div>
   <div id="skills">
     <h2>Technical Skills</h2>
-    <script type="module" src="./src/skills.js"></script>
+    <div class="container">
+    {groups.map(([title, items]) => (
+      <div class="card">
+        <h3>{title}</h3>
+        {items.map((item: string) => <p>{item}</p>)}
+      </div>
+    ))}
+</div>
   </div>
   <div id="contacts">
     <h2>Contacts</h2>
