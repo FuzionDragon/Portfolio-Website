@@ -1,12 +1,28 @@
 import { marked } from 'marked';
+import fm from 'front-matter';
+
+// Override function
+const hooks = {
+  preprocess(markdown) {
+    const { attributes, body } = fm(markdown);
+    for (const prop in attributes) {
+      if (prop in this.options) {
+        this.options[prop] = attributes[prop];
+      }
+    }
+    return body;
+  }
+};
+
+marked.use({ hooks });
 
 document.addEventListener('DOMContentLoaded', async () => {
   const linksContainer = document.getElementById('pagelist');
   const pageContainer = document.getElementById('page');
 
-  const DEFAULT_PAGE = '/pages/home.md';
+  const DEFAULT_PAGE = '../entries/home.md';
 
-  const markdownFiles = import.meta.glob('./pages/*.md', {
+  const markdownFiles = import.meta.glob('../entries/*.md', {
     eager: true,
     query: '?raw',
     import: 'default'

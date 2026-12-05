@@ -1,3 +1,11 @@
+---
+title: "first blog entry"
+description: "the first blog entry"
+date: 25-06-26
+author: "David L"
+category: "Update"
+tags: [projects, web dev, development, operating systems]
+---
 # First blog entry
 
 As of writing it is 26/06/25.
