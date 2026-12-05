@@ -2,10 +2,9 @@
 
 My second portfolio website with an integrated blog page, making use of:
 
-- Vanila HTML and Javascript
-- Styled using Scss
-- Vite as a build tool
+- Astro Framework and Vanilla HTML (formerly used Vanilla JavaScript and Vite build tool)
+- Styled using SCSS
 - NPM as a package manager
-- Marked as the Markdown rendering library for blog page
+- Markdown for blog entries, rendered by Astro.
 
 [This website can be viewed here](https://davidl2.netlify.app)

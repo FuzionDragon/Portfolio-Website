@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ClientRouter } from "astro:transitions";; 
+import '../../style.scss';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('entries');
+  return [
+    { params: { slug: undefined } },
+      ...entries.map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+      }))
+    ];
+}
+
+const { entry } = Astro.props;
+
+const entries = await getCollection('entries');
+const current = entry ?? entries.find((e) => e.id === 'home');
+
+const menu = entries
+  .filter((e) => e.id !== 'home')
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const { Content } = await render(current);
+---
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{current.data.title}</title>
+  <ClientRouter />
+</head>
+
+<body>
+  <div id="leftnav">
+    <a href="#home">Home</a>
+    <a href="#pagelist">Entries</a>
+    <a href="#contacts">Contacts</a>
+  </div>
+  <div id="rightnav">
+    <a href="../">Landing</a>
+  </div>
+  <div id="page"><Content /></div>
+  <div id="pagelist">
+    <h1>Entries</h1>
+    {menu.map((e) => (
+    <a href={`/blog/${e.id}`} aria-current={e.id === entry?.id ? "page" : undefined}>
+      {e.data.title}
+    </a><br />
+    ))}
+  </div>
+  <div id="contacts">
+    <h1>Contacts</h1>
+    <a href="mailto:davidliu272@gmail.com" target="_blank">Gmail</a>
+    <a href="https://github.com/FuzionDragon" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/david-lun-688417369/" target="_blank">LinkedIn</a>
+  </div>
+</body>
+
+</html>

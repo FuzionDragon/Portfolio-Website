@@ -15,9 +15,6 @@
   },
   "dependencies": {
     "astro": "^7.4.14",
-    "dompurify": "^3.2.6",
-    "front-matter": "^4.0.2",
-    "marked": "^18.4.0",
     "sass": "^1.89.0"
   },
   "allowScripts": {
