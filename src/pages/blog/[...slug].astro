@@ -1,10 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { ClientRouter } from "astro:transitions";; 
 import '../../style.scss';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('entries');
+  const entries = await getCollection('entries')
+    .then((e) => e.filter((entry) => entry.id !== "home"));
+
   return [
     { params: { slug: undefined } },
       ...entries.map((entry) => ({
@@ -32,12 +33,10 @@ const { Content } = await render(current);
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{current.data.title}</title>
-  <ClientRouter />
 </head>
 
 <body>
   <div id="leftnav">
-    <a href="#home">Home</a>
     <a href="#pagelist">Entries</a>
     <a href="#contacts">Contacts</a>
   </div>
@@ -57,7 +56,7 @@ const { Content } = await render(current);
     <h1>Contacts</h1>
     <a href="mailto:davidliu272@gmail.com" target="_blank">Gmail</a>
     <a href="https://github.com/FuzionDragon" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/david-lun-688417369/" target="_blank">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank">LinkedIn</a>
   </div>
 </body>
 

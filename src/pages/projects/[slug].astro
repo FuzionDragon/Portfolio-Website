@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import '../../style.scss';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects'))
+  .filter((p) => p.data.status !== "wip") 
+  .map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="David Lun" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={project.data.description} />
+  <title>{project.data.title}</title>
+</head>
+
+<body>
+  <div class="container">
+    <div id="leftnav">
+      <a href="#contacts">Contacts</a>
+    </div>
+    <div id="rightnav">
+      <a href="../">Landing</a>
+    </div>
+  </div>
+  <div id="page">
+    <Content />
+  </div>
+  <div id="contacts">
+    <h2>Contacts</h2>
+    <a href="mailto:davidliu272@gmail.com" target="_blank">Gmail</a>
+    <a href="https://github.com/FuzionDragon" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank">LinkedIn</a>
+  </div>
+</body>
+
+</html>

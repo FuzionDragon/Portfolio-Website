@@ -14,4 +14,14 @@ const entries = defineCollection({
   }),
 });
 
-export const collections = { entries };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    repo: z.string().optional(),
+    status: z.enum(['live', 'wip', 'archived']).optional(),
+  }),
+})
+
+export const collections = { entries, projects };
