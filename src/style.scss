@@ -117,29 +117,36 @@ div#home, div#about, div#page, div#pagelist{
 }
 
 @media (max-width: $mediaMaxWidth) {
+  :root {
+    font-size: 16px;
+  }
+
   body {
     padding-top: 0;
     padding-bottom: 4em;
   }
-//  #rightnav {
-//    right: auto;
-//    left: 47%;
-//    transform: translateX(-50%);
-//    top: auto;
-//    bottom: 4em;
-//  }
+
   #leftnav {
     bottom: 0;
     top: auto;
     left: auto;
     right: auto;
   }
+
+  .card {
+    padding: 0.5em;
+    margin: 0.5em;
+    font-size: 14px;
+    max-width: 25em;
+    min-width: 10%;
+  }
 }
       
 .card {
   @include border;
-  margin: 2em;
-  padding: 2em;
+  margin: 1em;
+  padding: 1em;
+  font-size: 16px;
   max-width: 20em;
   min-width: 15%;
 }
