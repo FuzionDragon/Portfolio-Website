@@ -2,6 +2,7 @@
 import "../style.scss";
 import skills from "../skills.json";
 import { getCollection } from "astro:content";
+import ClientRouter from "astro/components/ClientRouter.astro";
 
 const projects = await getCollection('projects');
 
@@ -23,6 +24,7 @@ const groups = [
   <meta name="keywords"
     content="Portfolio, Software Development, JavaScript, HTML, Rust, CSS, SCSS / SASS, Programming, Projects, Java, Linux, Arch Linux, Computer Science, Graduate, Web Development, Tauri, Git, Docker, JSON, SQLite, SQL, Databases, Bash, Scripting" />
   <title>David Lun Portfolio - Landing</title>
+  <ClientRouter />
 </head>
 
 <body>
@@ -46,9 +48,9 @@ const groups = [
     <p>Each project has links to their GitHub repository, with some having dedicated project pages elaborating more on
       their development and methodology.</p>
     <p>There is also an integrated blog page (link on the right of nav bar), which contains updates and technical
-      write-ups on some of my active projects. This blog page was also a dedicated web project (<a href="https://davidl-blog.netlify.app">Link here</a>) that was merged with this website to make maintenance easier in
+      write-ups on some of my active projects. This blog page was also a dedicated web project (<a href="https://davidl-blog.netlify.app" target="_blank" rel="noopener">Link here</a>) that was merged with this website to make maintenance easier in
       one self-contained codebase.</p>
-    <a href="./CV-David-Lun.pdf" target="_blank">My CV can be viewed and downloaded here.</a>
+    <a href="./CV-David-Lun.pdf" target="_blank" rel="noopener">My CV can be viewed and downloaded here.</a>
   </div>
   <div id="about">
     <h2>About Me</h2>
@@ -61,7 +63,7 @@ const groups = [
       projects, both during my degree and in my spare time as a hobby.</p>
     <p>I also have in-depth Linux experience through using it as my daily driver for 5 years, specifically using WSL2,
       Ubuntu LTS, Fedora Linux, and currently Arch Linux.</p>
-    <a href="https://github.com/FuzionDragon/archdots" target="_blank">My personal Arch Linux configuration files can be
+    <a href="https://github.com/FuzionDragon/archdots" target="_blank" rel="noopener">My personal Arch Linux configuration files can be
       seen here.</a>
   </div>
   <div id="projects">
@@ -72,7 +74,9 @@ const groups = [
         <h3>{p.data.title}</h3>
         <p>{p.data.description}</p>
         {p.data.status === "wip" && <p style="font-weight: bold">Project page WIP or planned.</p>}
-        <a href={p.data.status !== "wip" ? `/projects/${p.id}` : `${p.data.repo}`} target={p.data.status === "wip" ? '_blank' : undefined}>
+        <a href={p.data.status !== "wip" ? `/projects/${p.id}` : `${p.data.repo}`} 
+          target={p.data.status === "wip" ? '_blank' : undefined} 
+          rel={p.data.status === "wip" ? 'noopener' : undefined}>
           {p.data.status === "wip" ? 'Link to GitHub repo' : 'More Details...'}
         </a>
       </div>
@@ -92,9 +96,9 @@ const groups = [
   </div>
   <div id="contacts">
     <h2>Contacts</h2>
-    <a href="mailto:davidliu272@gmail.com" target="_blank">Gmail</a>
-    <a href="https://github.com/FuzionDragon" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank">LinkedIn</a>
+    <a href="mailto:davidliu272@gmail.com" target="_blank" rel="noopener">Gmail</a>
+    <a href="https://github.com/FuzionDragon" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </body>
 

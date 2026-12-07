@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ClientRouter from "astro/components/ClientRouter.astro";
 import '../../style.scss';
 
 export async function getStaticPaths() {
@@ -31,8 +32,11 @@ const { Content } = await render(current);
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="author" content="David Lun" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={current.data.description} />
   <title>{current.data.title}</title>
+  <ClientRouter />
 </head>
 
 <body>
@@ -45,7 +49,7 @@ const { Content } = await render(current);
   </div>
   <div id="page"><Content /></div>
   <div id="pagelist">
-    <h1>Entries</h1>
+    <h2>Entries</h2>
     {menu.map((e) => (
     <a href={`/blog/${e.id}`} aria-current={e.id === entry?.id ? "page" : undefined}>
       {e.data.title}
@@ -53,10 +57,10 @@ const { Content } = await render(current);
     ))}
   </div>
   <div id="contacts">
-    <h1>Contacts</h1>
-    <a href="mailto:davidliu272@gmail.com" target="_blank">Gmail</a>
-    <a href="https://github.com/FuzionDragon" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank">LinkedIn</a>
+    <h2>Contacts</h2>
+    <a href="mailto:davidliu272@gmail.com" target="_blank" rel="noopener">Gmail</a>
+    <a href="https://github.com/FuzionDragon" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </body>
 

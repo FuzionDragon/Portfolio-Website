@@ -8,8 +8,6 @@ status: live
 
 A powerful keyboard focused note-taking application geared towards making short and spontaneous notes.
 
-[GitHub Link](https://github.com/FuzionDragon/Page_Writer)
-
 ## About
 
 ### Concept

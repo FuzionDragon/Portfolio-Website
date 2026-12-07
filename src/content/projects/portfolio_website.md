@@ -1,14 +1,12 @@
 ---
 title: "Portfolio Website"
 description: "This current portfolio website with integrated blog page. Built with Astro and styled with SCSS."
-repo: "https://github.com/FuzionDragon/portfolio_website"
+repo: "https://github.com/FuzionDragon/Portfolio_Website"
 status: live
 ---
 # Portfolio Website
 
 My current portfolio website built with Astro (formerly vanilla JavaScript and HTML) and SCSS / SASS for styling. This website has an integrated blog page for my technical writing and updates.
-
-[GitHub Link](https://github.com/FuzionDragon/Portfolio-Website)
 
 ## About
 

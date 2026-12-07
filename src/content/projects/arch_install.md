@@ -14,8 +14,6 @@ The installer script allows encrypting partitions, interactive user selection of
 
 Currently, the capabilities of the script allows it to only work with one encrypted partition (also lacking encryption for SWAP partition) in its current form, but it does allow specifying and mounting custom named partitions.
 
-[GitHub Link](https://github.com/FuzionDragon/arch-install-script)
-
 ## About
 
 ## Languages and Technologies

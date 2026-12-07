@@ -10,7 +10,7 @@ My current blogging website built with vanilla JavaScript, HTML, and also SCSS /
 
 This dedicated project is archived and no longer in use. Currently, this blog website is instead merged and integrated into this portfolio website instead to ensure easier management of these two functions.
 
-[GitHub Link (Archive)](https://github.com/FuzionDragon/Blog) [Website Link](https://davidl-blog.netlify.app)
+[Website Link](https://davidl-blog.netlify.app)
 
 ## About
 

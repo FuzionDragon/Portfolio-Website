@@ -12,7 +12,7 @@ As of writing it is 26/06/25.
 
 Currently aside from this website, I am working on multiple different things at once during my summer break. They are each programming based but for different things.
 
-### My portfolio website
+## My portfolio website
 **[Repo](https://github.com/FuzionDragon/Tinkerers-Workshop-2) | [Link](https://davidl2.netlify.app)**
 
 If you have seen it already, you might be able to tell that I have copied the styling from that website onto this one.
@@ -21,7 +21,7 @@ Personally, not an excuse for laziness on thinking of new styling, I like it as 
 
 Its simple and does the job as a portfolio website, possibly adding new additions in terms of animations and icons to improve aesthetics and UX in the future.
 
-### Coordinator (my game dialogue system)
+## Coordinator (my game dialogue system)
 **Private Repo**
 
 This is a simplish dialogue system plugin, which is developed in Rust for the Bevy game framework.
@@ -36,7 +36,7 @@ I believe it is almost ready to be used in a game however I have yet to figure o
 
 As for why it's not open sourced? I don't have a good reason other than it being too specialised by way of having it be integrated with many moving parts as opposed to being a simple dialogue system. Perhaps I will if I get to modularising the project, separating the different components to ensure it is more modular.
 
-### Operating System using Rust
+## Operating System using Rust
 **[Tutorial I am following](https://os.phil-opp.com/)**
 
 I was looking at projects that I could do over summer alongside my game project after I finished my portfolio website and found this cool project.

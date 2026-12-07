@@ -8,8 +8,6 @@ status: live
 
 A Linux Command-Line Learning Tool (with gamification and common UX patterns from existing solutions), built as part of my university dissertation.
 
-[GitHub Link](https://github.com/FuzionDragon/dissertation_project)
-
 ## About
 
 This project was done as part of my university dissertation, where I was given a general software engineering template that provided a solution to a problem. I immediately came up with the idea of creating a tool to teach the Linux command line, a skill that is very useful in a time when the usage of Linux desktops are rising.
