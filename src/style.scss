@@ -74,7 +74,7 @@ a {
   }
 }
 
-#home, #about, #page, #pagelist{
+div#home, div#about, div#page, div#pagelist{
   @include section;
   max-width: 80%;
   margin-inline: auto;

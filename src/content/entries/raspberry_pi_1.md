@@ -1,7 +1,7 @@
 ---
 title: "Raspberry Pi - Setup and Pi-Hole"
 description: "an update for 29th October 2026"
-date: 26-10-29
+date: "2026-10-29"
 author: "David L"
 categories:
  - "Technical"

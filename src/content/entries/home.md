@@ -1,7 +1,7 @@
 ---
 title: "home page"
 description: "the home page for this integrated blog section"
-date: 25-06-26
+date: "2025-06-26"
 author: "David L"
 category: "Misc"
 tags: [web dev, portfolio]

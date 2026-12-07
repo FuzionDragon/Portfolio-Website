@@ -1,3 +1,18 @@
+---
+import "../style.scss";
+import skills from "../skills.json";
+import { getCollection } from "astro:content";
+import ClientRouter from "astro/components/ClientRouter.astro";
+
+const projects = await getCollection('projects');
+
+const groups = [
+  ['Programming Languages', skills.languages],
+  ['Web Technologies', skills.web],
+  ['Software, Technologies, and Tools', skills.software],
+  ['Networking and Virtualization', skills.networking],
+];
+---
 <!doctype html>
 <html lang="en">
 
@@ -8,8 +23,8 @@
   <meta name="description" content="The home page for portfolio website." />
   <meta name="keywords"
     content="Portfolio, Software Development, JavaScript, HTML, Rust, CSS, SCSS / SASS, Programming, Projects, Java, Linux, Arch Linux, Computer Science, Graduate, Web Development, Tauri, Git, Docker, JSON, SQLite, SQL, Databases, Bash, Scripting" />
-  <link rel="stylesheet" href="./src/style.scss">
   <title>David Lun Portfolio - Landing</title>
+  <ClientRouter />
 </head>
 
 <body>
@@ -22,7 +37,7 @@
       <a href="#contacts">Contacts</a>
     </div>
     <div id="rightnav">
-      <a href="./blog">Blog</a>
+      <a href="./blog/">Blog</a>
     </div>
   </div>
   <div id="home">
@@ -33,10 +48,9 @@
     <p>Each project has links to their GitHub repository, with some having dedicated project pages elaborating more on
       their development and methodology.</p>
     <p>There is also an integrated blog page (link on the right of nav bar), which contains updates and technical
-      write-ups on some of my active projects. This blog page was also a dedicated web project (<a
-        href="davidl-blog.netlify.app">Link here</a>) that was merged with this website to make maintenance easier in
+      write-ups on some of my active projects. This blog page was also a dedicated web project (<a href="https://davidl-blog.netlify.app" target="_blank" rel="noopener">Link here</a>) that was merged with this website to make maintenance easier in
       one self-contained codebase.</p>
-    <a href="./CV-David-Lun.pdf" target="_blank">My CV can be viewed and downloaded here.</a>
+    <a href="./CV-David-Lun.pdf" target="_blank" rel="noopener">My CV can be viewed and downloaded here.</a>
   </div>
   <div id="about">
     <h2>About Me</h2>
@@ -49,22 +63,42 @@
       projects, both during my degree and in my spare time as a hobby.</p>
     <p>I also have in-depth Linux experience through using it as my daily driver for 5 years, specifically using WSL2,
       Ubuntu LTS, Fedora Linux, and currently Arch Linux.</p>
-    <a href="https://github.com/FuzionDragon/archdots" target="_blank">My personal Arch Linux configuration files can be
+    <a href="https://github.com/FuzionDragon/archdots" target="_blank" rel="noopener">My personal Arch Linux configuration files can be
       seen here.</a>
   </div>
   <div id="projects">
     <h2>Projects</h2>
-    <script type="module" src="./src/projects.js"></script>
+    <div class="container">
+      {projects.map((p) => (
+      <div class="card">
+        <h3>{p.data.title}</h3>
+        <p>{p.data.description}</p>
+        {p.data.status === "wip" && <p style="font-weight: bold">Project page WIP or planned.</p>}
+        <a href={p.data.status !== "wip" ? `/projects/${p.id}` : `${p.data.repo}`} 
+          target={p.data.status === "wip" ? '_blank' : undefined} 
+          rel={p.data.status === "wip" ? 'noopener' : undefined}>
+          {p.data.status === "wip" ? 'Link to GitHub repo' : 'More Details...'}
+        </a>
+      </div>
+      ))}
+    </div>
   </div>
   <div id="skills">
     <h2>Technical Skills</h2>
-    <script type="module" src="./src/skills.js"></script>
+    <div class="container">
+    {groups.map(([title, items]) => (
+      <div class="card">
+        <h3>{title}</h3>
+        {items.map((item: string) => <p>{item}</p>)}
+      </div>
+    ))}
+</div>
   </div>
   <div id="contacts">
     <h2>Contacts</h2>
-    <a href="mailto:davidliu272@gmail.com" target="_blank">Gmail</a>
-    <a href="https://github.com/FuzionDragon" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank">LinkedIn</a>
+    <a href="mailto:davidliu272@gmail.com" target="_blank" rel="noopener">Gmail</a>
+    <a href="https://github.com/FuzionDragon" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/david-lun-04320842a/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </body>
 
