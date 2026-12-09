@@ -26,7 +26,7 @@ This website and my former blog website had been merged together, with this webs
 
 The merger was planned for some time, but eventually carried out to cut down maintenance across two websites which could easily be put in one codebase.
 
-[This is the link to the new blog page](../blog)
+[This is the link to the new blog page](/blog)
 
 ## Languages and Technologies
 

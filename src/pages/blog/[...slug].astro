@@ -25,6 +25,9 @@ const menu = entries
   .filter((e) => e.id !== 'home')
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 
+const topics = [...new Set(menu.map((e) => e.data.topic).filter(Boolean))]
+//const tags = [...new Set(menu.flatMap((e) => e.data.tags).sort((a, b) => a.localeCompare(b)))]
+
 const { Content } = await render(current);
 ---
 <!doctype html>
@@ -37,6 +40,25 @@ const { Content } = await render(current);
   <meta name="description" content={current.data.description} />
   <title>{current.data.title}</title>
   <ClientRouter />
+    <script>
+    function initFilters() {
+      const bar = document.getElementById('filterbar');
+      if (!bar || bar.dataset.ready) return;
+      bar.dataset.ready = '1';
+
+      const select = document.getElementById('topic-filter');
+      const rows   = [...document.querySelectorAll('#pagelist > a')];
+
+      select.addEventListener('change', () => {
+        for (const row of rows) {
+          row.hidden = !!select.value && row.dataset.topic !== select.value;
+        }
+      });
+    }
+
+    document.addEventListener('astro:page-load', initFilters);
+    initFilters();
+  </script>
 </head>
 
 <body>
@@ -45,15 +67,28 @@ const { Content } = await render(current);
     <a href="#contacts">Contacts</a>
   </div>
   <div id="rightnav">
-    <a href="../">Landing</a>
+    <a href="/">Landing</a>
   </div>
   <div id="page"><Content /></div>
   <div id="pagelist">
     <h2>Entries</h2>
+    {entry === undefined && (
+    <div id="filterbar">
+      <select id="topic-filter" aria-label="Filter by topic">
+        <option value="">All Topics</option>
+        {topics.map((t) => 
+          <option value={t}>{t}</option>
+        )}
+      </select>
+    </div>
+    )}
     {menu.map((e) => (
-    <a href={`/blog/${e.id}`} aria-current={e.id === entry?.id ? "page" : undefined}>
-      {e.data.title}
-    </a><br />
+    <a href={`/blog/${e.id}`} 
+      data-topic={e.data.topic ?? ""}
+      aria-current={e.id === entry?.id ? "page" : undefined}>
+      <span>{e.data.title}</span>
+      <time datetime={e.data.date}>{e.data.date}</time>
+    </a>
     ))}
   </div>
   <div id="contacts">

@@ -92,6 +92,70 @@ div#home, div#about, div#page, div#pagelist{
   margin-inline: auto;
 }
 
+#filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+  align-items: stretch;
+  margin-block: 0.75em 1.25em;
+
+    select {
+    flex: 0 1 12em;
+    @include border;
+    padding: 0.4em 0.6em;
+    font: inherit;
+    color: inherit;
+    min-width: 30%;
+
+    &, &::picker(select) {
+      appearance: base-select;
+    }
+
+    &::picker(select) {
+      @include border;
+      background: light-dark($foreground-color, $background-color);
+      padding: 0.25em;
+    }
+
+    option {
+      padding: 0.4em 0.6em;
+      background: light-dark($foreground-color, $background-color);
+      color: light-dark($background-color, $foreground-color);
+      cursor: pointer;
+
+      &:hover,
+      &:checked {
+        background: $highlight-color;
+        color: light-dark($foreground-color, $background-color);
+      }
+    }
+
+    &::picker-icon {
+      color: light-dark($background-color, $foreground-color);
+    }
+  }
+}
+
+#pagelist > a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  padding-block: 0.15em;
+}
+
+#pagelist > a time {
+  flex-shrink: 0;
+  display: block;
+  padding-block: 0.15em;
+  font-weight: bolder;
+}
+
+#pagelist > a[hidden] {
+  display: none;
+}
+
 #leftnav {
   @include nav;
   top: 0;

@@ -1,9 +1,9 @@
 ---
-title: "first blog entry"
+title: "First Blog Entry"
 description: "the first blog entry"
 date: "2025-06-26"
 author: "David L"
-category: "Update"
+topic: "Life Update"
 tags: [projects, web dev, development, operating systems]
 ---
 # First blog entry

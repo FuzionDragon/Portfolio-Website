@@ -8,8 +8,7 @@ const entries = defineCollection({
     description: z.string(),
     date: z.string(),
     author: z.string(),
-    category: z.string().optional(),
-    categories: z.array(z.string()).optional(),
+    topic: z.string().optional(),
     tags: z.array(z.string()).default([]),
   }),
 });

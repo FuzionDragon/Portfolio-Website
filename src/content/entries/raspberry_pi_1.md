@@ -3,9 +3,7 @@ title: "Raspberry Pi - Setup and Pi-Hole"
 description: "an update for 29th October 2026"
 date: "2026-10-29"
 author: "David L"
-categories:
- - "Technical"
- - "Raspberry Pi"
+topic: "Headless Raspberry Zero W"
 tags: [projects, technical, raspberry pi, pi-hole, operating systems, networking, ssh, linux]
 ---
 # Raspberry Pi - Setup and Pi-Hole
@@ -71,7 +69,7 @@ Using this IP, I ran *nmtui* to interactively configure the network I want stati
 
 It looks like the following: 
 
-[image of network config](./images/pi_network_config.png)
+![image of network config](./images/pi_network_config.png)
 
 As you can see, the IPv4 config uses manual instead of dynamic (default setting), setting the address to *192.168.0.123* as the address of choice. The gateway and one of the DNS servers is set as the previously found DNS name server from */etc/resolv.conf*. I also added the Cloudflare DNS server onto the list too.
 
