@@ -1,3 +1,5 @@
 # Full syntax: https://developers.google.com/search/docs/advanced/robots/create-robots-txt
 User-agent: *
 Allow: /
+
+Sitemap: https://davidl2.netlify.app/sitemap-index.xml

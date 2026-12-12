@@ -3,6 +3,8 @@ import { getCollection, render } from 'astro:content';
 import ClientRouter from "astro/components/ClientRouter.astro";
 import '../../style.scss';
 
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
 export async function getStaticPaths() {
   return (await getCollection('projects'))
   .filter((p) => p.data.status !== "wip") 
@@ -20,6 +22,18 @@ const { Content } = await render(project);
   <meta name="author" content="David Lun" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={project.data.description} />
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="David Lun" />
+  <meta property="og:title"       content={project.data.title} />
+  <meta property="og:description" content={project.data.description} />
+  <meta property="og:url"         content={canonical} />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={project.data.title} />
+  <meta name="twitter:description" content={project.data.description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
   <title>{project.data.title}</title>
   <ClientRouter />
 </head>
