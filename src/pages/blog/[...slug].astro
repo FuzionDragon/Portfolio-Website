@@ -40,19 +40,27 @@ const { Content } = await render(current);
   <meta name="author" content="David Lun" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={current.data.description} />
-  <meta property="og:type"        content="article" />
-  <meta property="article:published_time" content={entry.data.date} />
+  <meta property="og:type"        content={entry ? 'article' : 'website'} />
+  {entry && (
+    <>
+      <meta property="article:published_time" content={entry.data.date} />
+      {entry.data.topic && (
+        <meta property="article:section" content={entry.data.topic} />
+      )}
+      {entry.data.tags.map((t) => (
+        <meta property="article:tag" content={t} />
+      ))}
+    </>
+  )}
   <meta property="og:site_name"   content="David Lun" />
   <meta property="og:title"       content={current.data.title} />
   <meta property="og:description" content={current.data.description} />
   <meta property="og:url"         content={canonical} />
-  <meta property="og:image:width"  content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:card"        content="summary" />
   <meta name="twitter:title"       content={current.data.title} />
   <meta name="twitter:description" content={current.data.description} />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <link rel="canonical">
+  <link rel="canonical" href={canonical}>
   <title>{current.data.title}</title>
   <ClientRouter />
     <script>

@@ -4,6 +4,8 @@ import skills from "../skills.json";
 import { getCollection } from "astro:content";
 import ClientRouter from "astro/components/ClientRouter.astro";
 
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
 const projects = await getCollection('projects');
 
 const groups = [
@@ -21,9 +23,17 @@ const groups = [
   <meta name="author" content="David Lun" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The home page for portfolio website." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="David Lun Portfolio Website - Landing" />
+  <meta property="og:title"       content="David Lun Portfolio Website - Landing" />
+  <meta property="og:description" content="David Lun's portfolio and blog website, containing project pages and technical articles on projects and developments." />
+  <meta property="og:url"         content={canonical} />
+  <meta name="twitter:card"        content="summary" />
+  <meta name="twitter:title"       content="David Lun Portfolio Website - Landing" />
+  <meta name="twitter:description" content="David Lun's portfolio and blog website, containing project pages and technical articles on projects and developments." />
   <meta name="keywords"
     content="Portfolio, Software Development, JavaScript, HTML, Rust, CSS, SCSS / SASS, Programming, Projects, Java, Linux, Arch Linux, Computer Science, Graduate, Web Development, Tauri, Git, Docker, JSON, SQLite, SQL, Databases, Bash, Scripting" />
-  <link rel="canonical">
+  <link rel="canonical" href={canonical}>
   <link rel="sitemap" href="/sitemap-index.xml" />
   <title>David Lun Portfolio - Landing</title>
   <ClientRouter />
@@ -44,7 +54,7 @@ const groups = [
   </div>
   <div id="home">
     <h1>David Lun</h1>
-    <h3>Computer Science Graduate | Linux User | Software Developer</h3>
+    <p style="font-weight: bolder">Computer Science Graduate | Linux User | Software Developer</p>
     <p>Welcome to my portfolio website, a place to showcase some of my projects and skills.</p>
     <p>This includes this very website, my second portfolio website making use of vanilla JavaScript, HTML and SCSS.</p>
     <p>Each project has links to their GitHub repository, with some having dedicated project pages elaborating more on

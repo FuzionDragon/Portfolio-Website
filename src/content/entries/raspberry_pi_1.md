@@ -69,7 +69,7 @@ Using this IP, I ran *nmtui* to interactively configure the network I want stati
 
 It looks like the following: 
 
-![image of network config](./images/pi_network_config.png)
+![Screenshot of manual IPv4 settings with address of 192.168.0.123](./images/pi_network_config.png)
 
 As you can see, the IPv4 config uses manual instead of dynamic (default setting), setting the address to *192.168.0.123* as the address of choice. The gateway and one of the DNS servers is set as the previously found DNS name server from */etc/resolv.conf*. I also added the Cloudflare DNS server onto the list too.
 
